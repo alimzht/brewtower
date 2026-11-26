@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "67d8d3e778024d749cc3",
+  "position": {
+    "x": 20,
+    "y": 680,
+    "z": 0,
+    "height": 380,
+    "width": 620,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_source"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "dim_source.source",
+              "nativeQueryRef": "source",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_score_daily"
+                    }
+                  },
+                  "Property": "Completeness %"
+                }
+              },
+              "queryRef": "dq_score_daily.Completeness %",
+              "nativeQueryRef": "Completeness %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_score_daily"
+                    }
+                  },
+                  "Property": "Validity %"
+                }
+              },
+              "queryRef": "dq_score_daily.Validity %",
+              "nativeQueryRef": "Validity %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_score_daily"
+                    }
+                  },
+                  "Property": "Freshness %"
+                }
+              },
+              "queryRef": "dq_score_daily.Freshness %",
+              "nativeQueryRef": "Freshness %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_score_daily"
+                    }
+                  },
+                  "Property": "DQ Score %"
+                }
+              },
+              "queryRef": "dq_score_daily.DQ Score %",
+              "nativeQueryRef": "DQ Score %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dq_score_daily"
+                    }
+                  },
+                  "Property": "Days Below 95"
+                }
+              },
+              "queryRef": "dq_score_daily.Days Below 95",
+              "nativeQueryRef": "Days Below 95"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Why is the score what it is?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

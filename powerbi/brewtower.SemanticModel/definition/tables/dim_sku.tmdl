@@ -1,0 +1,76 @@
+table dim_sku
+	lineageTag: c584bc29-d659-47aa-b4e6-b147ddaeb352
+
+	column sku
+		dataType: string
+		lineageTag: 6aac61c7-f036-4587-907a-28049120a5fc
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_name
+		dataType: string
+		lineageTag: c81c03a9-e33e-4b1a-bd70-75465b1a52b8
+		summarizeBy: none
+		sourceColumn: sku_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 14553af7-e3fb-4e01-b242-33bb78029703
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column brewery
+		dataType: string
+		lineageTag: e65b736e-d3f5-44a9-a261-b376309f9e92
+		summarizeBy: none
+		sourceColumn: brewery
+
+		annotation SummarizationSetBy = Automatic
+
+	column pack
+		dataType: string
+		lineageTag: 2792844b-4302-4448-b947-56ab972e4c9e
+		summarizeBy: none
+		sourceColumn: pack
+
+		annotation SummarizationSetBy = Automatic
+
+	column liters_per_pack
+		dataType: double
+		lineageTag: 0ce34901-1bc0-43a3-a30a-125b473a1f36
+		summarizeBy: none
+		sourceColumn: liters_per_pack
+
+		annotation SummarizationSetBy = Automatic
+
+	column launched_on
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0fd854ee-7340-47f0-bbf1-b0d07ba8f2a4
+		summarizeBy: none
+		sourceColumn: launched_on
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_sku = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Praha\Desktop\Projects\brewtower\data\gold\dim_sku.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"sku", type text}, {"sku_name", type text}, {"brand", type text}, {"brewery", type text}, {"pack", type text}, {"liters_per_pack", type number}, {"launched_on", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

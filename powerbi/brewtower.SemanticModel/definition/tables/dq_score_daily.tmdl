@@ -1,0 +1,124 @@
+table dq_score_daily
+	lineageTag: 351ff062-390a-4286-bd8b-bd28553e3c53
+
+	measure 'DQ Score %' = DIVIDE ( AVERAGE ( dq_score_daily[dq_score] ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 310b9f22-3668-42a0-9e97-e05885a79478
+
+	measure 'DQ Score % (records-weighted)' =
+			VAR c = DIVIDE ( SUMX ( dq_score_daily, dq_score_daily[completeness_pct] * dq_score_daily[records] ), SUM ( dq_score_daily[records] ) )
+			VAR v = DIVIDE ( SUMX ( dq_score_daily, dq_score_daily[validity_pct] * dq_score_daily[records] ), SUM ( dq_score_daily[records] ) )
+			VAR f = DIVIDE ( SUMX ( dq_score_daily, dq_score_daily[freshness_pct] * dq_score_daily[records] ), SUM ( dq_score_daily[records] ) )
+			RETURN DIVIDE ( c + v + f, 300 )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f4cf2819-04f8-4742-b336-9661b4ca7cca
+
+	measure 'Completeness %' = DIVIDE ( AVERAGE ( dq_score_daily[completeness_pct] ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 148e4614-bee1-4dfa-9a41-bf7875d15e3a
+
+	measure 'Validity %' = DIVIDE ( AVERAGE ( dq_score_daily[validity_pct] ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6ee70b4b-d9f4-444c-9471-dd66ce03f07c
+
+	measure 'Freshness %' = DIVIDE ( AVERAGE ( dq_score_daily[freshness_pct] ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4b20fd19-e4f7-4af6-a46c-9de1d07cc654
+
+	measure 'Records Checked' = SUM ( dq_score_daily[records] )
+		formatString: #,0
+		lineageTag: 1b56c557-15f2-4081-bc72-aa9dc19df14b
+
+	measure 'Days Below 95' = COUNTROWS ( FILTER ( dq_score_daily, dq_score_daily[dq_score] < 95 ) )
+		formatString: #,0
+		lineageTag: 09f39979-dc69-41f8-9a43-cdd3975e91d2
+
+	measure 'Lowest Daily Score %' = DIVIDE ( MIN ( dq_score_daily[dq_score] ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 779a4543-b054-47d1-be88-058f504ee898
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: ca24e865-25ff-4bae-bcf9-9d30401809a9
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column source
+		dataType: string
+		isHidden
+		lineageTag: a3265351-b3d1-45c2-adde-b261ef9a8181
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column records
+		dataType: int64
+		formatString: 0
+		lineageTag: df34ae2c-116c-4754-a589-c74188d158f6
+		summarizeBy: none
+		sourceColumn: records
+
+		annotation SummarizationSetBy = Automatic
+
+	column completeness_pct
+		dataType: double
+		lineageTag: 2fa44e2f-b0d5-4d48-aeba-af4e99a821e3
+		summarizeBy: none
+		sourceColumn: completeness_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column validity_pct
+		dataType: double
+		lineageTag: d1b81b8a-1014-4e7b-ae69-8fcb7a984a92
+		summarizeBy: none
+		sourceColumn: validity_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column freshness_pct
+		dataType: double
+		lineageTag: ee0b9ebb-e882-4474-a8c9-1c49f53d4468
+		summarizeBy: none
+		sourceColumn: freshness_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column dq_score
+		dataType: double
+		lineageTag: 8c3210b6-601f-436d-add4-8e456922fcc1
+		summarizeBy: none
+		sourceColumn: dq_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column issues
+		dataType: int64
+		formatString: 0
+		lineageTag: f5033d2b-eb09-48a5-9623-85c07221d5f8
+		summarizeBy: none
+		sourceColumn: issues
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_score_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Praha\Desktop\Projects\brewtower\data\gold\dq_score_daily.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"source", type text}, {"records", Int64.Type}, {"completeness_pct", type number}, {"validity_pct", type number}, {"freshness_pct", type number}, {"dq_score", type number}, {"issues", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

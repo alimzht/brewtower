@@ -1,0 +1,42 @@
+table dim_dc
+	lineageTag: 681e1300-d190-4fdf-bfaa-feb12a1df1e6
+
+	column dc_code
+		dataType: string
+		lineageTag: b9696255-53b3-4415-a84d-6b086bffcdb8
+		summarizeBy: none
+		sourceColumn: dc_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_name
+		dataType: string
+		lineageTag: b0a386a1-dba2-45ae-b1a6-6b86f867a0af
+		summarizeBy: none
+		sourceColumn: dc_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 837ac38a-6d8e-49ab-83ab-5593cd2d3ab1
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_dc = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Praha\Desktop\Projects\brewtower\data\gold\dim_dc.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"dc_code", type text}, {"dc_name", type text}, {"city", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,21 @@
+table dim_source
+	lineageTag: 069da444-05c5-412a-a406-e6750d677ef9
+
+	column source
+		dataType: string
+		lineageTag: 0f6954ce-499c-4109-a492-626006ab2bd5
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_source = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [source = text], {{"erp_orders"}, {"wms_shipments"}, {"carrier_tracking"}, {"master_data"}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

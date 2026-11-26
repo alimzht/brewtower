@@ -1,0 +1,252 @@
+table fact_deliveries
+	lineageTag: fc6ef6ec-f3ef-4eb1-a572-e7107c2e16af
+
+	measure 'Shipments Eligible' = CALCULATE ( COUNTROWS ( fact_deliveries ), fact_deliveries[kpi_eligible] = TRUE () )
+		formatString: #,0
+		lineageTag: f16d1f7e-189f-4957-bd74-3c125e9abb08
+
+	measure 'On Time' = CALCULATE ( COUNTROWS ( fact_deliveries ), fact_deliveries[kpi_eligible] = TRUE (), fact_deliveries[is_on_time] = TRUE () )
+		formatString: #,0
+		lineageTag: 051647ec-2735-4c12-8ee4-a14c04690fb9
+
+	measure 'OTD %' = DIVIDE ( [On Time], [Shipments Eligible] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a2d2fd25-1c62-4cf5-9d07-c278b8affcfb
+
+	measure 'OTIF %' = DIVIDE ( CALCULATE ( COUNTROWS ( fact_deliveries ), fact_deliveries[kpi_eligible] = TRUE (), fact_deliveries[is_otif] = TRUE () ), [Shipments Eligible] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b50308b0-32c0-4597-9af6-0b479a408174
+
+	measure 'In Full %' = DIVIDE ( CALCULATE ( COUNTROWS ( fact_deliveries ), fact_deliveries[kpi_eligible] = TRUE (), fact_deliveries[is_in_full] = TRUE () ), [Shipments Eligible] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 96bcc9af-dd64-4d2f-89b9-fa3903a84e51
+
+	measure 'Late Deliveries' = [Shipments Eligible] - [On Time]
+		formatString: #,0
+		lineageTag: eb1ef267-ecf3-48c6-aa4a-97a4f5652196
+
+	measure 'Late Share %' = DIVIDE ( [Late Deliveries], CALCULATE ( [Late Deliveries], ALLSELECTED () ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 772b0aa6-6e08-466a-9f21-f615190bad29
+
+	measure 'Avg Delay (Days)' = CALCULATE ( AVERAGE ( fact_deliveries[delay_days] ), fact_deliveries[kpi_eligible] = TRUE () )
+		formatString: 0.00
+		lineageTag: 29dcd11d-7b33-401b-a8cb-9f910cbddb76
+
+	measure 'Deliveries (by delivery date)' =
+			CALCULATE (
+			    COUNTROWS ( fact_deliveries ),
+			    fact_deliveries[is_delivered] = TRUE (),
+			    USERELATIONSHIP ( fact_deliveries[delivery_date], dim_date[date] )
+			)
+		formatString: #,0
+		lineageTag: 75de7f1d-9e50-4591-9a63-0285f3853f60
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: de2880cc-1fcd-4cb3-8da1-12d83236f0eb
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_id
+		dataType: string
+		lineageTag: 4ea5dbe3-4779-4220-aa52-d410f27de523
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 90076f3a-cd1e-4116-9b86-2e2920c53e14
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_code
+		dataType: string
+		isHidden
+		lineageTag: f34efe01-14bb-4ca8-a49e-4aa98bd2ffd8
+		summarizeBy: none
+		sourceColumn: dc_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_id
+		dataType: string
+		isHidden
+		lineageTag: 447df636-cef5-4d2a-bb12-b7c2a32b815b
+		summarizeBy: none
+		sourceColumn: carrier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 741f29d5-aedb-450d-8fae-c2470589ab0f
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column promised_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: eb522eeb-5198-4a02-ae62-23d19bc09690
+		summarizeBy: none
+		sourceColumn: promised_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column shipped_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d3d93065-0f6d-499b-a8ff-df0da39f3da2
+		summarizeBy: none
+		sourceColumn: shipped_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d65dc760-7862-47a8-885c-fcf65c062d31
+		summarizeBy: none
+		sourceColumn: delivered_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b2ce0638-7c7d-4482-8098-c1cddb489e49
+		summarizeBy: none
+		sourceColumn: delivery_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ordered_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: bb28f962-aeae-4b37-bc93-44ec226ea2df
+		summarizeBy: sum
+		sourceColumn: ordered_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 70861389-0df2-4aec-ab43-2c8c025e0908
+		summarizeBy: sum
+		sourceColumn: shipped_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: b04a9498-cb00-4035-8e35-e9b1933cd516
+		summarizeBy: sum
+		sourceColumn: delivered_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_delivered
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5d77097d-b810-410c-bbe1-fb997a2a671f
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_on_time
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 80eee284-c110-45ad-83fb-4ef4d880f569
+		summarizeBy: none
+		sourceColumn: is_on_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_in_full
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9b33a1f5-44b5-4c10-90e6-655c44c4ffa1
+		summarizeBy: none
+		sourceColumn: is_in_full
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_otif
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c9bc5f48-ee4d-4846-9b2f-849cfd4fcc98
+		summarizeBy: none
+		sourceColumn: is_otif
+
+		annotation SummarizationSetBy = Automatic
+
+	column delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 955c4336-faa0-4abd-a826-cb0f051bf098
+		summarizeBy: sum
+		sourceColumn: delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_cause
+		dataType: string
+		lineageTag: eb9e4a3b-875d-4240-be69-809a56d2536f
+		summarizeBy: none
+		sourceColumn: late_cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column kpi_eligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 676ea4db-1bc2-4a2d-9715-95589663d6cd
+		summarizeBy: none
+		sourceColumn: kpi_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_dq_issue
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 07e4ee6b-9af2-4472-b11b-ac9b55b91f08
+		summarizeBy: none
+		sourceColumn: has_dq_issue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_deliveries = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Praha\Desktop\Projects\brewtower\data\gold\fact_deliveries.csv"),[Delimiter=",", Columns=21, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", Int64.Type}, {"shipment_id", type text}, {"customer_id", Int64.Type}, {"dc_code", type text}, {"carrier_id", type text}, {"order_date", type date}, {"promised_date", type date}, {"shipped_at", type datetime}, {"delivered_at", type datetime}, {"delivery_date", type date}, {"ordered_qty", Int64.Type}, {"shipped_qty", Int64.Type}, {"delivered_qty", Int64.Type}, {"is_delivered", type logical}, {"is_on_time", type logical}, {"is_in_full", type logical}, {"is_otif", type logical}, {"delay_days", Int64.Type}, {"late_cause", type text}, {"kpi_eligible", type logical}, {"has_dq_issue", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

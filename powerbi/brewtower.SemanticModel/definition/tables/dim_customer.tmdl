@@ -1,0 +1,80 @@
+table dim_customer
+	lineageTag: 4fc70368-3c08-4a69-8582-0b11cbbb29bf
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d2400954-06bd-4d74-a447-5173066b3875
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 79a81772-4eeb-4362-861a-2c143288b29e
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_type
+		dataType: string
+		lineageTag: 0e2a218c-21bf-4b51-9a66-aca4cdc8224e
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_code
+		dataType: string
+		lineageTag: 0a5d4323-328c-4f31-aa14-7bfe841832cc
+		summarizeBy: none
+		sourceColumn: dc_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: fb092fd1-faf9-4710-bf86-3dd2a453a6c4
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_seen
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 150224ce-04c4-40c8-b8f4-498f27dc93b9
+		summarizeBy: none
+		sourceColumn: first_seen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valid_from
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b42918e3-fe4e-44e5-96a0-09c7816b65e6
+		summarizeBy: none
+		sourceColumn: valid_from
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Praha\Desktop\Projects\brewtower\data\gold\dim_customer.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_id", Int64.Type}, {"customer_name", type text}, {"customer_type", type text}, {"dc_code", type text}, {"city", type text}, {"first_seen", type date}, {"valid_from", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

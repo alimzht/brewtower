@@ -1,0 +1,91 @@
+table dq_issues
+	lineageTag: abbe4290-657c-4d6a-ad24-4d6e0d59451d
+
+	measure Issues = COUNTROWS ( dq_issues )
+		formatString: #,0
+		lineageTag: 2df77766-287f-4265-8eec-b7666ba1fd51
+
+	measure 'Stale Open Shipments' = CALCULATE ( [Issues], dq_issues[check_name] = "stale_open_shipment" )
+		formatString: #,0
+		lineageTag: 078a6fcb-c913-4a64-bd84-693e9a6eae40
+
+	measure 'Issues excl. Stale' = [Issues] - [Stale Open Shipments]
+		formatString: #,0
+		lineageTag: 3d6c5188-0747-4c28-850f-83b2732293ab
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 34e553f2-8546-4efc-8af6-55b1a922386e
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column source
+		dataType: string
+		isHidden
+		lineageTag: 1902ef6b-d2ba-4611-a99a-0eda3c65e849
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_name
+		dataType: string
+		lineageTag: bea09613-6f1d-4774-b0f8-a89a83d1a0c9
+		summarizeBy: none
+		sourceColumn: check_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column dimension
+		dataType: string
+		lineageTag: 242df760-9efa-42b8-8bd5-cf5bb20b3ae1
+		summarizeBy: none
+		sourceColumn: dimension
+
+		annotation SummarizationSetBy = Automatic
+
+	column record_id
+		dataType: string
+		lineageTag: aef92af7-ff63-4953-bb91-f4f52a3ddbe5
+		summarizeBy: none
+		sourceColumn: record_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_code
+		dataType: string
+		isHidden
+		lineageTag: d1d996bd-8ef3-4c04-befa-a192b3bcc6a9
+		summarizeBy: none
+		sourceColumn: dc_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason
+		dataType: string
+		lineageTag: edd57016-b262-4e7f-b502-302327e079a1
+		summarizeBy: none
+		sourceColumn: reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dq_issues = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Praha\Desktop\Projects\brewtower\data\gold\dq_issues.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"source", type text}, {"check_name", type text}, {"dimension", type text}, {"record_id", type text}, {"dc_code", type text}, {"reason", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

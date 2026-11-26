@@ -1,0 +1,57 @@
+relationship AutoDetected_4a546ab0-17ed-4e2b-9034-276c4353b47d
+	fromColumn: fact_deliveries.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship AutoDetected_ff39c976-7668-44a0-bacb-41c1ece0c592
+	fromColumn: fact_deliveries.dc_code
+	toColumn: dim_dc.dc_code
+
+relationship AutoDetected_a99e3cbf-85f0-400a-b922-01a01e0edebd
+	fromColumn: fact_deliveries.carrier_id
+	toColumn: dim_carrier.carrier_id
+
+relationship 5da94b57-671e-f64b-4622-fdcaa61c7904
+	fromColumn: fact_deliveries.promised_date
+	toColumn: dim_date.date
+
+relationship c2d4885d-0d41-cd0c-6155-b01b9114d7c9
+	isActive: false
+	fromColumn: fact_deliveries.delivery_date
+	toColumn: dim_date.date
+
+relationship 974ce9f9-e5fa-4101-b148-e030675c7c75
+	fromColumn: fact_orders.order_date
+	toColumn: dim_date.date
+
+relationship a55dfd76-fe95-4e00-b6b5-3c365828a942
+	fromColumn: fact_orders.dc_code
+	toColumn: dim_dc.dc_code
+
+relationship c86225cc-5bb2-4ed2-a38f-70b5f4e61efe
+	fromColumn: fact_orders.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship abf5c99c-8a58-4329-8a68-b57495cfcd5e
+	fromColumn: fact_orders.sku
+	toColumn: dim_sku.sku
+
+relationship bf2c86c5-4463-4aa4-b08d-dd61f517ce84
+	fromColumn: dq_score_daily.date
+	toColumn: dim_date.date
+
+relationship 657bac54-effd-4bed-8faa-9ace0ae8a105
+	fromColumn: dq_score_daily.source
+	toColumn: dim_source.source
+
+relationship cef90b3e-5f8e-4632-8083-760866edca3b
+	fromColumn: dq_issues.date
+	toColumn: dim_date.date
+
+relationship d759a028-18f3-44c6-b4b7-0a6904ea26c4
+	fromColumn: dq_issues.source
+	toColumn: dim_source.source
+
+relationship bc92f43f-cf0d-495e-b38a-b4b6820917df
+	fromColumn: dq_issues.dc_code
+	toColumn: dim_dc.dc_code
+

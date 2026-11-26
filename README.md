@@ -30,8 +30,8 @@ flowchart LR
     S --> M["marts<br/>facts, dims, DQ score, KPIs"]
     C --> M
     M --> D["gold CSVs<br/>data/gold"]
-    D --> P["Power BI<br/>2-page dashboard"]
-    K["_planted_defects.csv<br/>answer key"] -.-> T["pytest<br/>42 tests"]
+    D --> P["Power BI<br/>dashboard"]
+    K["_planted_defects.csv<br/>answer key"] -.-> T["pytest<br/>43 tests"]
     M -.-> T
 ```
 
@@ -205,14 +205,33 @@ pip install -r requirements.txt     # also installs this project (-e .)
 
 python -m brewtower.generate        # writes data/raw (same files every run)
 python -m brewtower.pipeline        # writes data/gold and prints the catch rate
-pytest                              # 42 tests
+pytest                              # 43 tests
 ```
 
 ## Dashboard
 
-Screenshots added after the Power BI build. The step-by-step build guide, with the data model, every DAX measure
-and the values to expect, is in [`docs/powerbi-guide.md`](docs/powerbi-guide.md).
-The colour theme is [`docs/copper-tower-theme.json`](docs/copper-tower-theme.json).
+Built in Power BI Desktop from the gold CSVs. The report is committed as a Power BI project in
+[`powerbi/`](powerbi) (open `brewtower.pbip`): the model is readable TMDL and every visual is a JSON file. Four pages:
+
+| Page | What it shows |
+|---|---|
+| **Data quality** | date / source / DC slicers; cards for DQ score, completeness, validity, freshness, issues; daily DQ score per source; per-source breakdown with days below 95; top failing checks; freshness issues by DC |
+| **Delivery performance** | cards for eligible shipments, OTD, OTIF, in full, late deliveries; carrier table with share of late; OTD by carrier; date slicer |
+| **Delivery root causes** | weekly OTD and OTIF; share of late by carrier; late deliveries by cause (carrier vs DC dispatch); OTIF by DC and month; short-shipped lines by pack and month |
+| **Issue details** | drill-through target: right-click a source, day or check on the Data quality page to see the failing records and their reasons |
+
+**Model:** star schema. Facts `fact_deliveries`, `fact_orders`, `dq_score_daily`, `dq_issues`; dimensions
+`dim_date`, `dim_dc`, `dim_carrier`, `dim_customer`, `dim_sku`, `dim_source`; 14 relationships, one inactive
+(`delivery_date`, used with `USERELATIONSHIP`). Every measure is the DAX in
+[`docs/powerbi-guide.md`](docs/powerbi-guide.md).
+
+**Checked against SQL** (full period, no slicers): 16,224 eligible, OTD 89.21 %, OTIF 80.57 %, in full 90.28 %,
+1,750 late, TransBohemia 61.66 % of late; DQ score 98.3 %, completeness 99.6 %, validity 99.1 %, freshness 96.8 %,
+39 source-days below 95.
+
+![Data quality](docs/screenshots/data-quality.jpg)
+![Delivery performance](docs/screenshots/delivery-performance.jpg)
+![Delivery root causes](docs/screenshots/delivery-root-causes.jpg)
 
 ## Repo layout
 
@@ -230,7 +249,7 @@ brewtower/
 │   ├── raw/               generated daily files + _planted_defects.csv (not committed)
 │   └── gold/              CSVs for Power BI (committed)
 ├── tests/                 pytest suite + tests/fixtures/mini_raw
-├── docs/                  Power BI guide and theme
+├── docs/                  Power BI guide, theme, interview notes, screenshots
 ├── requirements.txt       pinned versions
 └── pyproject.toml
 ```

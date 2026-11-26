@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "brewtower"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "17838a89-dada-499f-a65d-acdeb5dfa84c"
+  }
+}

@@ -9,3 +9,6 @@ __pycache__/
 *.pbix
 # local only: interview notes
 notes/
+
+# Power BI project: local cache and settings
+.pbi/

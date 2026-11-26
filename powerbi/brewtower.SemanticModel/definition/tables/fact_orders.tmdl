@@ -1,0 +1,143 @@
+table fact_orders
+	lineageTag: e371ca8f-3bfb-4acb-86b7-e2ba3300dabd
+
+	measure 'Short-Shipped Lines %' =
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_short_shipped] = TRUE () ),
+			    CALCULATE ( COUNTROWS ( fact_orders ), NOT ISBLANK ( fact_orders[shipped_qty] ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d3838bd4-19a9-4cc7-9514-85388b6009f8
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c682c46-57a1-41d5-ba74-74bddb496a53
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_line
+		dataType: int64
+		formatString: 0
+		lineageTag: b5a1199f-7bc0-4985-915b-f5b4a076fa0c
+		summarizeBy: none
+		sourceColumn: order_line
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_line_key
+		dataType: string
+		lineageTag: 928f5349-3d8a-4b04-aaf1-9c4d597627b1
+		summarizeBy: none
+		sourceColumn: order_line_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5420a5bb-060f-4dd2-b683-548c9a5f84ea
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column promised_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1e129ea9-887a-4817-836a-3a306a942aed
+		summarizeBy: none
+		sourceColumn: promised_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 34382836-fac8-4faf-8e47-3c897f80d3f5
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		isHidden
+		lineageTag: e1e34f30-d7e5-4dff-88b2-e63fdf5fa408
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column dc_code
+		dataType: string
+		isHidden
+		lineageTag: af33df1e-ec9e-4263-a309-acfcaaa377ed
+		summarizeBy: none
+		sourceColumn: dc_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: ed703afd-df67-4401-b559-fd89b3c4f8cc
+		summarizeBy: none
+		sourceColumn: ordered_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_id
+		dataType: string
+		lineageTag: 9caf82b9-8678-4f1e-bc01-aac0cb757b5a
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipped_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 9458cec3-da59-4185-8172-3fe9679c8a92
+		summarizeBy: none
+		sourceColumn: shipped_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_short_shipped
+		dataType: boolean
+		lineageTag: ff33a2c7-efed-4d50-ac8c-eb70dfe10ad6
+		summarizeBy: none
+		sourceColumn: is_short_shipped
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_dq_issue
+		dataType: boolean
+		lineageTag: 20dad0d2-7af2-4815-934a-651a7eefe2f7
+		summarizeBy: none
+		sourceColumn: has_dq_issue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Praha\Desktop\Projects\brewtower\data\gold\fact_orders.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", Int64.Type}, {"order_line", Int64.Type}, {"order_line_key", type text}, {"order_date", type date}, {"promised_date", type date}, {"customer_id", Int64.Type}, {"sku", type text}, {"dc_code", type text}, {"ordered_qty", Int64.Type}, {"shipment_id", type text}, {"shipped_qty", Int64.Type}, {"is_short_shipped", type logical}, {"has_dq_issue", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
