@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e41a8923999d82ab16bc",
   "position": {
-    "x": 1219.7114805602828,
-    "y": 631.57167168477554,
+    "x": 20,
+    "y": 20,
     "z": 2001,
-    "height": 448,
-    "width": 665,
+    "height": 130,
+    "width": 460,
     "tabOrder": 2001
   },
   "visual": {
@@ -59,7 +59,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'RelativeDatePicker'"
+                  "Value": "'Between'"
                 }
               }
             }

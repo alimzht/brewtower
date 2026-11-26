@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "6b068caad515e28c12d7",
   "position": {
-    "x": 1218.5289535838122,
-    "y": 55.574800247910346,
+    "x": 980,
+    "y": 170,
     "z": 1000,
-    "height": 566.0396321546425,
-    "width": 664.83927703981635,
+    "height": 400,
+    "width": 920,
     "tabOrder": 1000
   },
   "visual": {
@@ -103,6 +103,28 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Carrier scorecard: TransBohemia causes 62 % of late deliveries'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

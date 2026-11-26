@@ -216,7 +216,7 @@ Built in Power BI Desktop from the gold CSVs. The report is committed as a Power
 | Page | What it shows |
 |---|---|
 | **Data quality** | date / source / DC slicers; cards for DQ score, completeness, validity, freshness, issues; daily DQ score per source; per-source breakdown with days below 95; top failing checks; freshness issues by DC |
-| **Delivery performance** | cards for eligible shipments, OTD, OTIF, in full, late deliveries; carrier table with share of late; OTD by carrier; date slicer |
+| **Delivery performance** | date slicer; cards for eligible shipments, OTD, OTIF, in full, average delay, late deliveries; OTD and OTIF by carrier; carrier scorecard with share of late; OTIF by customer type |
 | **Delivery root causes** | weekly OTD and OTIF; share of late by carrier; late deliveries by cause (carrier vs DC dispatch); OTIF by DC and month; short-shipped lines by pack and month |
 | **Issue details** | drill-through target: right-click a source, day or check on the Data quality page to see the failing records and their reasons |
 
